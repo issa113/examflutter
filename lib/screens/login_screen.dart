@@ -38,68 +38,67 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF6366F1),
-      body: Center(
-        child: Container(
-          constraints: const BoxConstraints(maxWidth: 400),
-          margin: const EdgeInsets.all(24),
-          padding: const EdgeInsets.all(32),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.1),
-                spreadRadius: 0,
-                blurRadius: 20,
-                offset: const Offset(0, 4),
-              ),
-            ],
+      // Couleur de fond améliorée (dégradé appliqué via Container)
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Color(0xFF6D28D9), Color(0xFFEC4899), Color(0xFF3B82F6)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
           ),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Logo et titre
-                _buildHeader(),
-                const SizedBox(height: 32),
-
-                // Champ email
-                _buildEmailField(),
-                const SizedBox(height: 16),
-
-                // Champ mot de passe
-                _buildPasswordField(),
-                const SizedBox(height: 8),
-
-                // Message d'erreur
-                Consumer<AuthProvider>(
-                  builder: (context, authProvider, _) {
-                    if (authProvider.errorMessage != null) {
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 16),
-                        child: Text(
-                          authProvider.errorMessage!,
-                          style: const TextStyle(
-                            color: Colors.red,
-                            fontSize: 14,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      );
-                    }
-                    return const SizedBox.shrink();
-                  },
+        ),
+        child: Center(
+          child: Container(
+            constraints: const BoxConstraints(maxWidth: 400),
+            margin: const EdgeInsets.all(24),
+            padding: const EdgeInsets.all(32),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(20),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.15),
+                  blurRadius: 25,
+                  offset: const Offset(0, 8),
                 ),
-
-                // Bouton de connexion
-                _buildLoginButton(),
-                const SizedBox(height: 24),
-
-                // Lien mot de passe oublié
-                _buildForgotPasswordLink(),
               ],
+            ),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _buildHeader(),
+                  const SizedBox(height: 32),
+                  _buildEmailField(),
+                  const SizedBox(height: 16),
+                  _buildPasswordField(),
+                  const SizedBox(height: 8),
+
+                  Consumer<AuthProvider>(
+                    builder: (context, authProvider, _) {
+                      if (authProvider.errorMessage != null) {
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 16),
+                          child: Text(
+                            authProvider.errorMessage!,
+                            style: const TextStyle(
+                              color: Colors.redAccent,
+                              fontSize: 14,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        );
+                      }
+                      return const SizedBox.shrink();
+                    },
+                  ),
+
+                  _buildLoginButton(),
+                  const SizedBox(height: 24),
+                  _buildForgotPasswordLink(),
+                ],
+              ),
             ),
           ),
         ),
@@ -111,33 +110,30 @@ class _LoginScreenState extends State<LoginScreen> {
     return Column(
       children: [
         Container(
-          width: 48,
-          height: 48,
+          width: 56,
+          height: 56,
           decoration: BoxDecoration(
-            color: const Color(0xFF6366F1),
-            borderRadius: BorderRadius.circular(12),
+            gradient: const LinearGradient(
+              colors: [Color(0xFF6D28D9), Color(0xFFEC4899)],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            borderRadius: BorderRadius.circular(16),
           ),
           child: const Icon(
             Icons.hexagon,
             color: Colors.white,
-            size: 28,
+            size: 30,
           ),
         ),
         const SizedBox(height: 16),
-        const Text(
-          'Substance',
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.w700,
-            color: Colors.black,
-          ),
-        ),
+       
         const SizedBox(height: 8),
         Text(
           'Connectez-vous à votre compte',
           style: TextStyle(
             fontSize: 16,
-            color: Colors.grey[600],
+            color: Colors.grey[700],
           ),
         ),
       ],
@@ -151,17 +147,17 @@ class _LoginScreenState extends State<LoginScreen> {
       decoration: InputDecoration(
         labelText: 'Email',
         hintText: 'votre@email.com',
-        prefixIcon: Icon(Icons.email_outlined, color: Colors.grey[500]),
+        prefixIcon: const Icon(Icons.email_outlined, color: Color(0xFF6D28D9)),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Colors.grey[300]!),
+          borderSide: const BorderSide(color: Color(0xFF6D28D9)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFF6366F1)),
+          borderSide: const BorderSide(color: Color(0xFFEC4899), width: 2),
         ),
         filled: true,
-        fillColor: Colors.grey[50],
+        fillColor: Colors.grey[100],
       ),
       validator: (value) {
         if (value?.isEmpty ?? true) {
@@ -182,11 +178,11 @@ class _LoginScreenState extends State<LoginScreen> {
       decoration: InputDecoration(
         labelText: 'Mot de passe',
         hintText: 'Votre mot de passe',
-        prefixIcon: Icon(Icons.lock_outline, color: Colors.grey[500]),
+        prefixIcon: const Icon(Icons.lock_outline, color: Color(0xFF6D28D9)),
         suffixIcon: IconButton(
           icon: Icon(
             _obscurePassword ? Icons.visibility_off : Icons.visibility,
-            color: Colors.grey[500],
+            color: Colors.grey[600],
           ),
           onPressed: () {
             setState(() {
@@ -196,14 +192,14 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Colors.grey[300]!),
+          borderSide: const BorderSide(color: Color(0xFF6D28D9)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFF6366F1)),
+          borderSide: const BorderSide(color: Color(0xFF3B82F6), width: 2),
         ),
         filled: true,
-        fillColor: Colors.grey[50],
+        fillColor: Colors.grey[100],
       ),
       validator: (value) {
         if (value?.isEmpty ?? true) {
@@ -226,12 +222,12 @@ class _LoginScreenState extends State<LoginScreen> {
           child: ElevatedButton(
             onPressed: authProvider.isLoading ? null : _login,
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF6366F1),
+              backgroundColor: const Color(0xFF6D28D9),
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
-              elevation: 0,
+              elevation: 3,
             ),
             child: authProvider.isLoading
                 ? const SizedBox(
@@ -258,15 +254,14 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget _buildForgotPasswordLink() {
     return TextButton(
       onPressed: () {
-        // TODO: Implémenter la récupération de mot de passe
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Fonctionnalité à implémenter')),
         );
       },
-      child: Text(
+      child: const Text(
         'Mot de passe oublié ?',
         style: TextStyle(
-          color: Colors.grey[600],
+          color: Color(0xFF3B82F6),
           fontSize: 14,
         ),
       ),

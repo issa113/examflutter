@@ -1,0 +1,8 @@
+POST https://api-exam-flutter-l3.smartek.sn/api/auth/register
+Content-Type: application/json
+
+{
+  "nom": "Test User",
+  "email": "test2@test.com",
+  "motDePasse": "123456"
+}

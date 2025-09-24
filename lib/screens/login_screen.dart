@@ -42,7 +42,7 @@ class _LoginScreenState extends State<LoginScreen> {
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFF6D28D9), Color(0xFFEC4899), Color(0xFF3B82F6)],
+           color: const Color(0xFF8B5CF6),
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
